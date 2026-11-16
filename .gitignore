@@ -2,6 +2,7 @@
 node_modules
 local
 .trash
+.DS_Store
 
 #### GITHUB Node DEFAULTS
 # Logs

@@ -20,6 +20,7 @@ vim.opt.wrap = true
 vim.opt.linebreak = true
 vim.opt.breakindent = false
 vim.opt.cursorline = true
+vim.opt.wrapscan = false
 
 -- Folding: Treesitter-based, files open unfolded
 vim.opt.foldmethod = "expr"

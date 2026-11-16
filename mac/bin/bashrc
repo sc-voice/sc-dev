@@ -18,7 +18,7 @@ function PSGIT () {
 }
 
 function sayfile () {
-  say -o /tmp/audio.m4a --file-format=m4af --data-forma=aac "$1" && cat /tmp/audio.m4a 
+  say -v "$1" -o /tmp/audio.m4a --file-format=m4af --data-forma=aac "$2" && cat /tmp/audio.m4a 
 }
 
 function job_count () {
@@ -127,7 +127,7 @@ function c() {
   elif [ "$1" == "ok" ]; then cd okitty
   elif [ "$1" == "oka" ]; then cd okitty-apig
   elif [ "$1" == "ov" ]; then cd oya-vue
-  elif [ "$1" == "pa" ]; then cd astar-path
+  elif [ "$1" == "iap" ]; then cd iapapo
   elif [ "$1" == "part" ]; then cd firepart
   elif [ "$1" == "pcb" ]; then cd jspcb
   elif [ "$1" == "ph" ]; then cd ~/dev/ph5
@@ -222,8 +222,16 @@ function vx() {
 }
 
 function  v() {
-  //eval "find . -name dist -prune -o -name node_modules -prune -o -type f -name \"$1*\" -print | sort | xargs nvim"
-  eval "rg --files | grep \"$1*\" | xargs nvim"
+  eval "rg --files --no-ignore | rg \"$1[^/]*$\" | xargs nvim"
+}
+
+function pushdir() {
+  SRC="$2"
+  if [ "$SRC" = "" ]; then SRC="."; fi
+  DIRS=`find $SRC -type d -name "$1" | env LC_ALL=C sort -b`
+  echo "$DIRS"
+  DST=`echo "$DIRS" | tail -1`
+  eval pushd $DST > /dev/null
 }
 
 function coredump {
@@ -353,7 +361,7 @@ alias sld='serverless deploy'
 alias sli='serverless invoke'
 alias sll='serverless invoke local -f'
 alias sob='source ~/.bashrc'
-alias sort='sort -b -f '
+alias sort='env LC_ALL=C sort -b '
 alias sqlbra='sqlite3 --batch ./local/build/ebt-en-brahmali.db'
 alias sqlcbm='sqlite3 --batch .cbm.db'
 alias sqlcbt='sqlite3 --batch .cbm.db ".mode table"'
