@@ -221,8 +221,8 @@ function vx() {
   fi
 }
 
-function  v() {
-  eval "rg --files --no-ignore | rg \"$1[^/]*$\" | xargs nvim"
+function v() {
+  eval "rg --files --no-ignore --glob '!.venv' --glob '!.build' --glob '!*.xcassets' | rg \"$1[^/]*$\" | xargs nvim"
 }
 
 function pushdir() {
@@ -339,6 +339,7 @@ alias npmt1='npm run test:one'
 alias npmtt='npm run test:test'
 alias npmtw='npm run test -w'
 alias npmv='npm view '
+alias npmminor='git pull --rebase && npm version minor '
 alias nxi='npx nuxi'
 alias odc='od -t cx1'
 alias otp='echo $RANDOM | md5sum'

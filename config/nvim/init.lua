@@ -14,6 +14,9 @@ vim.opt.expandtab = true
 vim.opt.tabstop = 2
 vim.opt.shiftwidth = 2
 vim.opt.softtabstop = 2
+-- Override the built-in Python ftplugin's PEP 8 block (it force-sets sw/ts=4); keep our 2-space indent
+vim.g.python_recommended_style = 0
+vim.g.markdown_recommended_style = 0
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
 vim.opt.wrap = true
@@ -31,7 +34,7 @@ require("lazy").setup({
   { "nvim-treesitter/nvim-treesitter", branch = "main", build = ":TSUpdate",
     config = function()
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = { "typescript", "typescriptreact", "javascript", "javascriptreact" },
+        pattern = { "typescript", "typescriptreact", "javascript", "javascriptreact", "swift" },
         callback = function() pcall(vim.treesitter.start) end,
       })
     end },
